@@ -5,7 +5,8 @@ local_names:
   gsc-naming-conventions: amplicon_size
 description: >-
   The length of the amplicon in basepairs EXCLUDING the primers, adapters
-  and MIDs. A range can be entered separated by a hyphen"-" (i.e. 140-160).
+  and MIDs. One number, or a range separated by a hyphen with no spaces
+  (e.g. 83, 140-160). See the NumberOrRange type.
 comments:
   - If using Excel, format the cell as text to prevent a range from being auto-formatted
     as a date.
@@ -22,7 +23,7 @@ keywords:
 slot_uri: faire:0000006
 range: Any
 any_of:
-- range: string
+- range: NumberOrRange
 - range: MissingValueEnum
 unit:
   descriptive_name: base pair

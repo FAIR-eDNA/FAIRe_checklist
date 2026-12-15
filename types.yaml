@@ -44,3 +44,9 @@ types:
       /code/ with no spaces (e.g. /C3/, IDT /3SpC3/, /iSpC3/, /6-FAM/). Codes are
       not a closed catalog; they follow supplier spelling.
     pattern: '^([ACGTRYSWKMBDHVNI]+|/[A-Za-z0-9][A-Za-z0-9._+-]*/)+$'
+  NumberOrRange:
+    typeof: string
+    description: >-
+      A number, or two numbers joined by a hyphen with no spaces (83, 99.8, 140-160,
+      98.7-99.2). Used where a slot allows one value or a range (#99).
+    pattern: '^\d+(\.\d+)?(-\d+(\.\d+)?)?$'

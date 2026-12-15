@@ -8,7 +8,7 @@ All notable changes to the FAIRe metadata checklist will be documented in this f
 - Every term has a URI. Terms used unchanged from another standard keep that standard's URI (e.g. `dcterms:license`); FAIRe's own and modified terms have a FAIRe URI, `https://w3id.org/faire/0000001` onwards (#53, #65).
 - Mappings to MIxS, Darwin Core, Humboldt, GGBN and GenEpiO terms (exact, close, broad, related) (#14, #122, #123), and each term's source (#52).
 - Each term has a name in TDWG style and in GSC style (`local_names`) (#94).
-- Controlled vocabularies are LinkML enums (#61); units use UCUM codes (#62); numeric terms are numbers (#76); dates, ENVO terms and DNA sequences have a checked format (#82, #70, #98).
+- Controlled vocabularies are LinkML enums (#61); units use UCUM codes (#62); numeric terms are numbers (#76); dates, ENVO terms, DNA sequences and number-or-range values have a checked format (#82, #70, #98, #99).
 - Pull requests are checked automatically (`VALIDATION_RULES.md`, #21).
 - License: CC BY 4.0; the build scripts are MIT (#133).
 #### Renamed terms (old names kept as `aliases`)
@@ -22,6 +22,7 @@ All notable changes to the FAIRe metadata checklist will be documented in this f
 #### Definitions and values
 - `dna_sequence`: says which sequence (the representative ASV/OTU sequence) (#103).
 - DNA sequences in uppercase IUPAC codes; primers and adapters may include inosine (I) (#98, #101).
+- `ampliconSize`, `percent_match` and `percent_query_cover` accept a number or a hyphenated range, not free text (#99).
 - Typos, encoding errors and examples fixed throughout (#22).
 
 ### [v1.0.3] - 2025-07-31

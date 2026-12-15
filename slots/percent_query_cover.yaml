@@ -6,7 +6,8 @@ local_names:
 description: >-
   The percentage coverage of the query sequence that aligns with a reference
   sequence in a database. If multiple species were assigned to one ASV/OTU, a range
-  can be entered separated by "-" (e.g., 98.7-99.2).
+  can be entered separated by a hyphen with no spaces (e.g. 100, 98.7-99.2). See the
+  NumberOrRange type.
 in_subset:
   - OTU/ASV
 annotations:
@@ -17,7 +18,7 @@ annotations:
 slot_uri: faire:0000184
 range: Any
 any_of:
-- range: string
+- range: NumberOrRange
 - range: MissingValueEnum
 unit:
   ucum_code: '%'
