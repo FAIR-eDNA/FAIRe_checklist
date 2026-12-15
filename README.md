@@ -59,7 +59,7 @@ v1.0, v1.0.1 and v1.0.2 use the same column names. To rewrite a filled template 
 python doc_gen_scripts/migrate_v1_to_v2.py filled.xlsx -o filled_v2.xlsx
 ```
 
-A folder of one CSV per sheet works too. The script writes the workbook and `filled_v2.changes.txt`, and records every value it moves (#159).
+A folder of one CSV per sheet works too. The script writes the workbook and `filled_v2.changes.txt`, and records every value it moves (#159). Pass `--checkls-ver doi:10.5281/zenodo.23573670` to set `checkls_ver`; without that, the v1.0 value is left and listed in the report.
 
 ---
 
