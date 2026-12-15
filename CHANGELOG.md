@@ -18,7 +18,7 @@ All notable changes to the FAIRe metadata checklist will be documented in this f
 #### Merged terms
 - `commercial_mm` and `custom_mm` -> `master_mix`; `pcr2_commercial_mm` and `pcr2_custom_mm` -> `pcr2_master_mix` (#42).
 #### Size fractions (#26): convert existing data
-- v1.0 `size_frac_low` (pre-filter size) is now `size_frac_up`; v1.0 `size_frac` (filter size) is now `size_frac_low`, following MIxS's definitions. In data made with v1.0, rename `size_frac_low` to `size_frac_up` first, then `size_frac` to `size_frac_low`.
+- v1.0 `size_frac_low` (pre-filter size) is now `size_frac_up`; v1.0 `size_frac` (filter size) is now `size_frac_low`, following MIxS's definitions. In data made with v1.0, rename `size_frac_low` to `size_frac_up` first, then `size_frac` to `size_frac_low`. `doc_gen_scripts/migrate_v1_to_v2.py` does this, plus the renames, merges and sheet moves, for a filled v1.0 workbook (#159).
 #### Definitions and values
 - `dna_sequence`: says which sequence (the representative ASV/OTU sequence) (#103).
 - DNA sequences in uppercase IUPAC codes; primers and adapters may include inosine (I) (#98, #101).

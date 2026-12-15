@@ -51,6 +51,16 @@ To look at the built schema locally: `python doc_gen_scripts/build_schema.py` (`
 
 The Excel files are built by `generate_checklist_excel.py` and `generate_FULLtemplate_excel.py` (`pip install pyyaml openpyxl pandas`; run `build_schema.py` first). They keep the v1.0 layout: the same rows, columns and tabs, so tools that read terms by position keep working. They are dated by the last commit that changed the model or these scripts, so a rebuild only changes them when those change. To look at them locally, build into `build/` (`--out-dir build`, ignored by git); don't commit `excel/` by hand. `enums.yaml` and `classes.yaml` are edited by hand (#61).
 
+### Migrate a filled-in template to the latest FAIRe format
+
+v1.0, v1.0.1 and v1.0.2 use the same column names. To rewrite a filled template for v2.0.0 (`pip install pyyaml openpyxl`):
+
+```sh
+python doc_gen_scripts/migrate_v1_to_v2.py filled.xlsx -o filled_v2.xlsx
+```
+
+A folder of one CSV per sheet works too. The script writes the workbook and `filled_v2.changes.txt`, and records every value it moves (#159).
+
 ---
 
 ### How to cite
