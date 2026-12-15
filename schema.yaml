@@ -283,7 +283,8 @@ slots:
       tdwg-naming-conventions: ampliconSize
       gsc-naming-conventions: amplicon_size
     description: The length of the amplicon in basepairs EXCLUDING the primers, adapters
-      and MIDs. A range can be entered separated by a hyphen"-" (i.e. 140-160).
+      and MIDs. One number, or a range separated by a hyphen with no spaces (e.g.
+      83, 140-160). See the NumberOrRange type.
     comments:
     - If using Excel, format the cell as text to prevent a range from being auto-formatted
       as a date.
@@ -300,7 +301,7 @@ slots:
     slot_uri: faire:0000006
     range: Any
     any_of:
-    - range: string
+    - range: NumberOrRange
     - range: MissingValueEnum
     unit:
       descriptive_name: base pair
@@ -7233,7 +7234,8 @@ slots:
       gsc-naming-conventions: percent_match
     description: The percentage of sequence identity between a query sequence obtained
       from eDNA and a reference sequence in a database. If multiple species were assigned
-      to one ASV/OTU, a range can be entered separated by "-" (e.g., 98.7-99.2).
+      to one ASV/OTU, a range can be entered separated by a hyphen with no spaces
+      (e.g. 99.8, 98.7-99.2). See the NumberOrRange type.
     in_subset:
     - OTU/ASV
     annotations:
@@ -7244,7 +7246,7 @@ slots:
     slot_uri: faire:0000183
     range: Any
     any_of:
-    - range: string
+    - range: NumberOrRange
     - range: MissingValueEnum
     unit:
       ucum_code: '%'
@@ -7268,7 +7270,8 @@ slots:
       gsc-naming-conventions: percent_query_cover
     description: The percentage coverage of the query sequence that aligns with a
       reference sequence in a database. If multiple species were assigned to one ASV/OTU,
-      a range can be entered separated by "-" (e.g., 98.7-99.2).
+      a range can be entered separated by a hyphen with no spaces (e.g. 100, 98.7-99.2).
+      See the NumberOrRange type.
     in_subset:
     - OTU/ASV
     annotations:
@@ -7279,7 +7282,7 @@ slots:
     slot_uri: faire:0000184
     range: Any
     any_of:
-    - range: string
+    - range: NumberOrRange
     - range: MissingValueEnum
     unit:
       ucum_code: '%'
@@ -11812,6 +11815,11 @@ types:
       /code/ with no spaces (e.g. /C3/, IDT /3SpC3/, /iSpC3/, /6-FAM/). Codes are
       not a closed catalog; they follow supplier spelling.'
     pattern: ^([ACGTRYSWKMBDHVNI]+|/[A-Za-z0-9][A-Za-z0-9._+-]*/)+$
+  NumberOrRange:
+    typeof: string
+    description: A number, or two numbers joined by a hyphen with no spaces (83, 99.8,
+      140-160, 98.7-99.2). Used where a slot allows one value or a range (#99).
+    pattern: ^\d+(\.\d+)?(-\d+(\.\d+)?)?$
 enums:
   MissingValueEnum:
     description: Why a value is missing, using the INSDC missing value reporting terms.
